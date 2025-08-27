@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L&D Copilot Guide - Canada Life</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #E0032B 0%, #c50226 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .header-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Navigation Styles */
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #E0032B, #c50226);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(224, 3, 43, 0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(224, 3, 43, 0.3);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #333, #555);
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #E0032B;
+        }
+
+        .intro-section h2 {
+            color: #E0032B;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .disclaimer {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .disclaimer strong {
+            color: #856404;
+        }
+
+        /* Role Sections */
+        .role-section {
+            background: white;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border-left: 5px solid #E0032B;
+        }
+
+        .role-header {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .role-header:hover {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+        }
+
+        .role-header h3 {
+            font-size: 1.4rem;
+            color: #E0032B;
+            font-weight: 600;
+        }
+
+        .role-header .toggle-icon {
+            font-size: 1.2rem;
+            color: #666;
+            transition: transform 0.3s ease;
+        }
+
+        .role-content {
+            display: none;
+            padding: 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .role-content.active {
+            display: block;
+        }
+
+        .role-section.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Prompt Styles */
+        .prompt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .prompt-category {
+            margin-bottom: 2.5rem;
+        }
+
+        .prompt-category h4 {
+            color: #E0032B;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #E0032B;
+        }
+
+        .prompt-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .prompt-item:hover {
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .prompt-text {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #333;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #E0032B;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .prompt-item:hover .copy-btn {
+            opacity: 1;
+        }
+
+        .copy-btn:hover {
+            background: #c50226;
+        }
+
+        .copied {
+            background: #28a745 !important;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-content p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .credentials {
+            color: #E0032B;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .logo-section h1 {
+                font-size: 2rem;
+            }
+
+            .nav-buttons {
+                justify-content: center;
+            }
+
+            .nav-btn {
+                font-size: 0.9rem;
+                padding: 0.6rem 1.2rem;
+            }
+
+            .intro-section, .role-header, .role-content {
+                padding: 1.5rem;
+            }
+
+            .prompt-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .logo-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-btn {
+                font-size: 0.85rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>L&D Copilot Guide</h1>
+                    <p>Empowering Learning & Development with AI</p>
+                </div>
+                <div class="header-badge">
+                    <strong>Canada Life</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="scrollToSection('instructional-designers')">Instructional Designers</button>
+                <button class="nav-btn" onclick="scrollToSection('facilitators')">Facilitators</button>
+                <button class="nav-btn" onclick="scrollToSection('learning-managers')">Learning Relationship Managers</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Introduction Section -->
+            <section class="intro-section">
+                <h2>Welcome to Your AI-Powered Learning Hub</h2>
+                <p>This comprehensive guide provides role-specific Microsoft Copilot prompts designed specifically for Learning & Development professionals in the life insurance industry. Each section contains carefully crafted examples to enhance your productivity, creativity, and instructional effectiveness.</p>
+                
+                <div class="disclaimer">
+                    <strong>Important:</strong> All examples are illustrative and generic. Always verify all Copilot outputs for compliance, accuracy, and alignment with company policies before publishing or implementing.
+                </div>
+            </section>
+
+            <!-- Instructional Designers Section -->
+            <section class="role-section" id="instructional-designers">
+                <div class="role-header" onclick="toggleSection('instructional-designers')">
+                    <h3>Instructional Designers</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="role-content">
+                    <div class="prompt-category">
+                        <h4>Course Design & Structure</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a detailed course outline for a 4-hour virtual training program on professional communication skills, including learning objectives, activities, and time allocations.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design a modular learning path for new employee onboarding with 5 progressive modules, each building on the previous one.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate learning objectives using Bloom's taxonomy for a compliance training course on data privacy regulations.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a backward design template starting with desired outcomes for a leadership development program.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design a competency-based curriculum framework for customer service excellence training.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Assessment & Evaluation</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create 10 scenario-based multiple choice questions for testing decision-making skills in a supervisory role.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design a rubric for evaluating presentation skills with 4 performance levels and 6 criteria.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate formative assessment activities that can be embedded throughout a 2-day workshop.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a comprehensive evaluation plan including Level 1-4 Kirkpatrick model measurements for leadership training.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design pre and post-assessment questions to measure knowledge transfer in technical skills training.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Content Development</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Write engaging case studies for a conflict resolution training that include realistic workplace scenarios.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create interactive e-learning storyboard templates with branching scenarios for compliance training.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate job aids and quick reference guides for complex procedural training.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design microlearning modules that can be completed in 5-minute intervals for busy professionals.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create multimedia content scripts including narration, visual cues, and interaction points.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Learning Experience Design</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design gamification elements for a sales training program including points, badges, and leaderboards.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create learner personas for different employee groups to inform instructional design decisions.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop accessibility guidelines and best practices for inclusive learning design.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate engagement strategies for virtual learning environments to maintain participant attention.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design social learning opportunities and collaborative activities for peer-to-peer knowledge sharing.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Facilitators Section -->
+            <section class="role-section" id="facilitators">
+                <div class="role-header" onclick="toggleSection('facilitators')">
+                    <h3>Facilitators</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="role-content">
+                    <div class="prompt-category">
+                        <h4>Session Planning & Delivery</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a detailed facilitation script for a 2-hour workshop including timing, transitions, and participant instructions.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate icebreaker activities suitable for virtual meetings with 15-20 participants.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design energizer activities to re-engage participants after lunch breaks or long content segments.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create closing activities that reinforce key learning points and encourage action planning.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop a pre-session checklist covering technology, materials, and environmental setup.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Engagement & Interaction</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate discussion questions that promote critical thinking and real-world application.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create small group activities that encourage collaboration and knowledge sharing among participants.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design polling questions and interactive exercises for virtual platforms like Zoom or Teams.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop role-playing scenarios for practicing difficult conversations and conflict resolution.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create techniques for managing dominant personalities and encouraging quiet participants to engage.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Challenge Management</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate strategies for handling resistant or skeptical learners during training sessions.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create responses to common challenging questions or objections in compliance training.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop techniques for getting back on track when discussions go off-topic or run over time.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design contingency plans for technical difficulties during virtual training sessions.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create methods for addressing diverse learning styles and preferences within a single session.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Feedback & Follow-up</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design effective feedback mechanisms during training to gauge understanding and engagement.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create post-session evaluation forms that capture meaningful insights for continuous improvement.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate follow-up email templates with key takeaways, resources, and action items.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop coaching questions to help participants reflect on their learning and set implementation goals.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create accountability systems and check-in processes for sustained behavior change.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learning Relationship Managers Section -->
+            <section class="role-section" id="learning-managers">
+                <div class="role-header" onclick="toggleSection('learning-managers')">
+                    <h3>Learning Relationship Managers</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="role-content">
+                    <div class="prompt-category">
+                        <h4>Needs Assessment & Strategy</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create a comprehensive training needs analysis template for identifying skill gaps across different departments.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate interview questions for stakeholders to understand business objectives and learning priorities.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design a learning strategy framework that aligns with organizational goals and performance metrics.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create competency models for key roles that can guide learning and development initiatives.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop ROI calculation methods for measuring the business impact of learning programs.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Stakeholder Management</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate talking points for executive presentations on learning initiatives and their business value.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create communication templates for updating stakeholders on project progress and milestones.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design change management strategies to gain buy-in for new learning technologies or approaches.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop partnership proposals for collaborating with external training vendors or consultants.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create stakeholder mapping exercises to identify key influencers and decision-makers in learning initiatives.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Program Management</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate project timelines and milestones for rolling out organization-wide learning programs.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create resource allocation plans including budget, personnel, and technology requirements.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design quality assurance processes for reviewing and approving learning content before deployment.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop risk management strategies for learning programs including contingency planning.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create governance structures for learning program oversight and decision-making processes.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-category">
+                        <h4>Performance & Analytics</h4>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Design dashboards and KPI reports to track learning program effectiveness and engagement.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create survey instruments to measure learner satisfaction and program impact.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Generate data analysis frameworks for identifying trends and improvement opportunities in learning programs.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Develop continuous improvement processes based on learner feedback and performance data.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                        <div class="prompt-item">
+                            <div class="prompt-text">Create benchmarking studies to compare learning program performance against industry standards.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Canada Life L&D Division | </p>
+                <p class="credentials">Muhammad Hanif — LLM Engineer & AI L&D Professional</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle role sections
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const content = section.querySelector('.role-content');
+            const icon = section.querySelector('.toggle-icon');
+            
+            section.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        // Smooth scroll to sections
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            const navHeight = document.querySelector('nav').offsetHeight;
+            const elementPosition = element.offsetTop - navHeight - 20;
+            
+            window.scrollTo({
+                top: elementPosition,
+                behavior: 'smooth'
+            });
+            
+            // Open the section if it's not already open
+            if (!element.classList.contains('active')) {
+                toggleSection(sectionId);
+            }
+        }
+
+        // Copy prompt functionality
+        function copyPrompt(button) {
+            const promptText = button.previousElementSibling.textContent;
+            navigator.clipboard.writeText(promptText).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                button.textContent = 'Error';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+
+        // Auto-open first section on load
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleSection('instructional-designers');
+        });
+
+        // Update active navigation button based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.role-section');
+            const navButtons = document.querySelectorAll('.nav-btn');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(current)) {
+                    btn.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
